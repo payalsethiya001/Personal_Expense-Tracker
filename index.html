@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Spendwise — Personal Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Spendwise home"><span class="brand-mark">s.</span><span>spendwise</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+      <a class="nav-link" href="#transactions"><span class="nav-icon">↕</span> Transactions</a>
+      <a class="nav-link" href="#monthly"><span class="nav-icon">▦</span> Monthly report</a>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-spark">✳</span><strong>Small steps add up.</strong><p>Keep an eye on where your money goes.</p></div>
+        <div class="profile"><div class="avatar">Y</div><div><strong>Your wallet</strong><small>Personal account</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main id="top" class="main-content">
+      <header class="topbar"><div><span class="eyebrow">YOUR MONEY, IN FOCUS</span><h1>Good morning <span class="wave">✦</span></h1></div><div class="topbar-right"><span class="today-pill"><span class="live-dot"></span><span id="today-label">Today</span></span><div class="top-avatar">Y</div></div></header>
+
+      <section id="overview" class="summary-grid" aria-label="Spending summary">
+        <article class="summary-card total-card"><div class="card-heading"><span>Total spending</span><span class="card-icon dark-icon">↗</span></div><div class="amount" id="total-spending">₹0</div><div class="card-foot"><span class="period-dot"></span><span>Across all recorded expenses</span></div><div class="total-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="summary-card month-card" id="monthly"><div class="card-heading"><span>This month</span><span class="card-icon">▦</span></div><div class="amount" id="month-spending">₹0</div><div class="card-foot"><span id="month-label">Current month</span></div><div class="month-progress"><span id="month-progress-fill"></span></div><div class="subtle-note" id="month-count">0 expenses this month</div></article>
+        <article class="summary-card count-card"><div class="card-heading"><span>Transactions</span><span class="card-icon">↕</span></div><div class="amount" id="expense-count">0</div><div class="card-foot"><span>Expenses tracked so far</span></div><div class="count-illustration" aria-hidden="true"><span>₹</span><span>₹</span><span>₹</span></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel transactions-panel" id="transactions">
+          <div class="panel-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h2>Recent transactions</h2></div><div class="filter-wrap"><label class="sr-only" for="month-filter">Filter by month</label><select id="month-filter" aria-label="Filter transactions by month"><option value="all">All time</option></select><span class="select-chevron">⌄</span></div></div>
+          <div class="category-row" id="category-filters" aria-label="Filter by category"></div>
+          <div class="transaction-list" id="transaction-list" aria-live="polite"></div>
+          <div class="list-footer"><span id="result-count">0 transactions</span><button class="text-button" id="clear-filter" type="button">Clear filters <span>↗</span></button></div>
+        </article>
+
+        <aside class="right-column">
+          <article class="panel form-panel"><div class="panel-heading form-heading"><div><span class="eyebrow">MAKE A NOTE</span><h2>Add expense</h2></div><span class="add-symbol">＋</span></div>
+            <form id="expense-form" novalidate>
+              <label for="expense-title">What did you spend on?</label><input id="expense-title" name="title" type="text" placeholder="e.g. Coffee with friends" maxlength="60" required autocomplete="off">
+              <div class="form-row"><div class="field"><label for="expense-amount">Amount</label><div class="amount-input"><span>₹</span><input id="expense-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required inputmode="decimal"></div></div><div class="field"><label for="expense-date">Date</label><input id="expense-date" name="date" type="date" required></div></div>
+              <label>Category</label><div class="category-picker" id="category-picker"></div><input type="hidden" name="category" id="expense-category" value="Food">
+              <button class="submit-button" type="submit">Add expense <span>↗</span></button><div class="form-message" id="form-message" role="status"></div>
+            </form>
+          </article>
+          <article class="insight-card"><div class="insight-top"><span class="insight-icon">✳</span><span class="eyebrow">A LITTLE INSIGHT</span></div><p id="insight-text">Every expense tells a story. Start tracking to see yours.</p><span class="insight-decoration" aria-hidden="true">✳</span></article>
+        </aside>
+      </section>
+      <footer class="footer"><span>Made for mindful money moments.</span><span>✨ &nbsp;Your data stays on this device</span></footer>
+    </main>
+  </div>
+</body>
+</html>
